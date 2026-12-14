@@ -1,3 +1,4 @@
+import os
 import requests
 import json
 import random
@@ -14,26 +15,26 @@ from collections import Counter
 console = Console()
 
 MODELS = [
-    {"name": "Google Gemini 2.0 Flash", "id": "gemini-2.0-flash", "api_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", "api_key": "YOUR_GEMINI_API_KEY"},
+    {"name": "Google Gemini 2.0 Flash", "id": "gemini-2.0-flash", "api_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", "api_key": os.environ.get("GEMINI_API_KEY", "")},
     {
         "name": "Google Gemini 2.5 Flash Lite Preview (06-17)",
         "id": "gemini-2.5-flash-lite-preview-06-17",
         "api_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite-preview-06-17:generateContent",
-        "api_key": "YOUR_GEMINI_API_KEY"
+        "api_key": os.environ.get("GEMINI_API_KEY", "")
     },
-    {"name": "DeepSeek Chat", "id": "deepseek-chat", "api_url": "https://api.deepseek.com/chat/completions", "api_key": "YOUR_DEEPSEEK_API_KEY"},
+    {"name": "DeepSeek Chat", "id": "deepseek-chat", "api_url": "https://api.deepseek.com/chat/completions", "api_key": os.environ.get("DEEPSEEK_API_KEY", "")},
     {
         "name": "Mistral Devstral Small",
         "id": "mistralai/devstral-small:free",
         "api_url": "https://openrouter.ai/api/v1/chat/completions",
-        "api_key": "YOUR_OPENROUTER_API_KEY",
+        "api_key": os.environ.get("OPENROUTER_API_KEY", ""),
         "provider": "openrouter"
     },
     {
         "name": "Meta Llama 4 Maverick",
         "id": "meta-llama/llama-4-maverick:free",
         "api_url": "https://openrouter.ai/api/v1/chat/completions",
-        "api_key": "YOUR_OPENROUTER_API_KEY",
+        "api_key": os.environ.get("OPENROUTER_API_KEY", ""),
         "provider": "openrouter"
     }
 
